@@ -114,8 +114,8 @@ tr.cat td{font:700 22px Kalam,cursive;border-bottom:0;padding-top:18px;color:var
   <div class="note"><b>Z čoho to vychádza</b>
   <ul>
     <li>Stropy: priamo montovaný podhľad Rigips, CD 60/27 každých 50 cm (krajný do ~10 cm od steny), CD idú cez kratší rozmer miestnosti, priame závesy max. 1 m od seba, 1 oceľový klinec DN6 a 2 skrutky LB na záves.</li>
-    <li>Dosky na strop 1250 × 2000 + 15 % na odrezky. Kúpeľňa: zelený impregnovaný sadrokartón, +1 doska na výklenok.</li>
-    <li>Predsteny S1/S2: voľne stojace, CW 50 každých 62,5 cm (+1 rezerva na stenu), UW hore a dole, 2 vrstvy Rigips Diamant 1250 × 2500 (pásiky z oboch stien sa krájajú z jednej dosky, +1 rezerva), sklená vata 50 mm. Diamant je tvrdý – v predajni sa opýtaj na odporúčané skrutky.</li>
+    <li>Dosky 1200 mm široké. Počet dosiek na strop je podľa plánov kladenia nižšie (presne, so striedaním spojov). Kúpeľňa: zelený impregnovaný sadrokartón, +1 doska na výklenok.</li>
+    <li>Predsteny S1/S2: voľne stojace, CW 50 každých 60 cm (polovica šírky dosky) (+1 rezerva na stenu), UW hore a dole, 2 vrstvy Rigips Diamant 1200 × 2500 (pásiky z oboch stien sa krájajú z jednej dosky, +1 rezerva), sklená vata 50 mm. Diamant je tvrdý – v predajni sa opýtaj na odporúčané skrutky.</li>
     <li>Profily sú narezané na tyče: CD 3 m / 4 m, UD a UW 3 m, + ~7 % rezerva. Obývačka má 408 cm, preto CD nadstavujeme spojkou (spoje striedať aspoň o 1,2 m).</li>
     <li>Hmoždinky do UD/UW max. 80 cm od seba, prvá do 20 cm od rohu, +10 %. Na závesy nikdy plastové hmoždinky.</li>
     <li>Tmel, páska a skrutky podľa orientačných spotrieb Rigips na m². Pri nákupe zaokrúhli na celé balenia.</li>
@@ -124,6 +124,7 @@ tr.cat td{font:700 22px Kalam,cursive;border-bottom:0;padding-top:18px;color:var
 
 <script>
 {
+const BW=120; // šírka dosky v cm
 const R=[
  {id:'kuch',n:'Kuchyňa',x:0,y:0,w:294,h:413,A:[294,294],B:[413,412],z:248,t:'rb'},
  {id:'kup',n:'Kúpeľňa',x:309,y:0,w:182,h:287,A:[182],B:[287],z:248,t:'hydro',extra:1},
@@ -136,9 +137,9 @@ const W=[{id:'s2',n:'Stena S2',sub:'obývačka, ľavá stena',l:417,z:250,x:-20,
 const ALL=[...R.map(r=>r.id),...W.map(w=>w.id)];
 const GROUPS=[{id:'all',n:'Všetko',set:ALL},{id:'ceil',n:'Všetky stropy',set:R.map(r=>r.id)},{id:'rb',n:'Stropy bez kúpeľne',set:R.filter(r=>r.t==='rb').map(r=>r.id)},{id:'walls',n:'Predsteny S1 + S2',set:W.map(w=>w.id)}];
 const ITEMS=[
- ['hydro','Dosky','Sadrokartón impregnovaný zelený (RBI) 12,5 mm, 1250 × 2000','ks'],
- ['rb','Dosky','Sadrokartón bežný (RB) 12,5 mm, 1250 × 2000','ks'],
- ['dia','Dosky','Rigips Diamant 12,5 mm, 1250 × 2500','ks'],
+ ['hydro','Dosky','Sadrokartón impregnovaný zelený (RBI) 12,5 mm, 1200 × 2000','ks'],
+ ['rb','Dosky','Sadrokartón bežný (RB) 12,5 mm, 1200 × 2000','ks'],
+ ['dia','Dosky','Rigips Diamant 12,5 mm, 1200 × 2500','ks'],
  ['vata','Izolácia','Sklená minerálna vata 50 mm (napr. Isover Akuplat)','m²'],
  ['cd3','Profily','CD 60/27 – tyč 3 m','ks'],['cd4','Profily','CD 60/27 – tyč 4 m','ks'],
  ['ud','Profily','UD 28/27 – tyč 3 m','ks'],['cw','Profily','CW 50 – tyč 2,6 m','ks'],['uw','Profily','UW 50 – tyč 3 m','ks'],
@@ -156,8 +157,8 @@ const fm=(v,d=1)=>v.toLocaleString('sk-SK',{minimumFractionDigits:d,maximumFract
 const fl=v=>fm(v,2).replace(/0$/,'');
 
 function room(r){const A=avg(r.A),B=avg(r.B),s=Math.min(A,B),L=Math.max(A,B),area=A*B/1e4,ncd=Math.ceil((L-20)/50)+1,hg=ncd*Math.ceil(s/100);
- return{A,B,s,L,area,per:2*(A+B)/100,ncd,hg,anc:[A,A,B,B].reduce((t,x)=>t+anc(x),0),boards:up(area*1.15/2.5)+(r.extra||0)}}
-function wall(w){const area=w.l*w.z/1e4,full=Math.floor(w.l/125);return{area,cw:Math.ceil(w.l/62.5)+2,anc:2*anc(w.l)+2*anc(w.z),full,rest:w.l-full*125}}
+ return{A,B,s,L,area,per:2*(A+B)/100,ncd,hg,anc:[A,A,B,B].reduce((t,x)=>t+anc(x),0),boards:ceilLayout(L,s).boards+(r.extra||0)}}
+function wall(w){const area=w.l*w.z/1e4,full=Math.floor(w.l/BW);return{area,cw:Math.ceil(w.l/(BW/2))+2,anc:2*anc(w.l)+2*anc(w.z),full,rest:w.l-full*BW}}
 
 function pack(pieces,stock){ // pieces [{len,from}] in m; returns counts per stock length + splits
  const bars=[],out={},ext=[];let spoj=0;
@@ -183,12 +184,12 @@ function calc(S=sel){
   add('hmo',c.anc,`${r.n} ${c.anc}`);add('t30',c.per,`${r.n} ${fm(c.per)} m`);
   add('tn25',c.area*17,`${r.n} strop`);add('tmel',c.area*.3);add('fin',c.area*.1);add('paska',c.area*1.1)});
  W.filter(w=>S.has(w.id)).forEach(w=>{const c=wall(w);wallA+=c.area;wf+=c.full;wr+=c.rest;
-  (d.dia=d.dia||[]).push(`${w.n}: ${c.full} celé + pásik ${w.l-c.full*125} cm na vrstvu`);
+  (d.dia=d.dia||[]).push(`${w.n}: ${c.full} celé + pásik ${w.l-c.full*BW} cm na vrstvu`);
   add('vata',c.area*1.05,`${w.n} ${fm(c.area)} m²`);add('cw',c.cw,`${w.n} ${c.cw}`);
   uwP.push({len:w.l/100},{len:w.l/100});(d.uw=d.uw||[]).push(`${w.n} 2× ${fl(w.l/100)} m`);
   add('hmo',c.anc,`${w.n} ${c.anc}`);add('t50',2*(w.l+w.z)/100,`${w.n} ${fm(2*(w.l+w.z)/100)} m`);
   add('tn25',c.area*4,`${w.n} 1. vrstva`);add('tn35',c.area*12,`${w.n} 2. vrstva`);add('tmel',c.area*.45);add('fin',c.area*.1);add('paska',c.area*.8)});
- if(wf||wr){const n=(wf+up(wr/125))*2+1;add('dia',n);d.dia.push('2 vrstvy, pásiky z jednej dosky, +1 rezerva')}
+ if(wf||wr){const n=wallBoards(W.filter(w=>S.has(w.id)))+1;add('dia',n);d.dia.push('2 vrstvy, pásiky z jednej dosky, +1 rezerva')}
  const res=n=>n+up(n*.07);
  if(cdP.length){const p=pack(cdP,CD);if(p.out[3])add('cd3',res(p.out[3]));if(p.out[4])add('cd4',res(p.out[4]));if(p.spoj)add('spoj',p.spoj+1,`nadstavenie CD (${p.spoj}) + 1 rezerva`);
   d.cd3=d.cd4=d.cd;d.cd3=d.cd.filter(x=>/Kuchyňa/.test(x));d.cd4=d.cd.filter(x=>!/Kuchyňa/.test(x))}
@@ -219,11 +220,11 @@ function plan(){const s=document.getElementById('plan');
 // ---- plány kladenia ----
 const cm=v=>Number.isInteger(Math.round(v*10)/10)&&Math.abs(v-Math.round(v))<1e-6?String(Math.round(v)):fm(v,1);
 function ceilLayout(L,s){
- const n=Math.ceil(s/125-1e-9),Wd=[];for(let i=0;i<n;i++)Wd.push(i<n-1?125:s-(n-1)*125);
+ const n=Math.ceil(s/BW-1e-9),Wd=[];for(let i=0;i<n;i++)Wd.push(i<n-1?BW:s-(n-1)*BW);
  function sim(starts){let boards=0,tiny=0;const pool=[],spool=[],rows=[];
   const best=(P,len)=>{let bi=-1;P.forEach((p,i)=>{if(p>=len-1e-6&&(bi<0||p<P[bi]))bi=i});return bi};
-  const take=(len,w)=>{if(w<120){let bi=best(spool,len);
-    if(bi<0){const pi=best(pool,len),k=Math.floor(125/w);if(pi>=0){const p=pool.splice(pi,1)[0];for(let j=0;j<k;j++)spool.push(p)}else{boards++;for(let j=0;j<k;j++)spool.push(200)}bi=best(spool,len)}
+  const take=(len,w)=>{if(w<BW-5){let bi=best(spool,len);
+    if(bi<0){const pi=best(pool,len),k=Math.floor(BW/w);if(pi>=0){const p=pool.splice(pi,1)[0];for(let j=0;j<k;j++)spool.push(p)}else{boards++;for(let j=0;j<k;j++)spool.push(200)}bi=best(spool,len)}
     const p=spool.splice(bi,1)[0];if(p-len>=20)spool.push(p-len);return 's'}
    const bi=best(pool,len);if(bi>=0){const p=pool.splice(bi,1)[0];if(p-len>=20)pool.push(p-len);return 'z'}
    boards++;if(200-len>=20)pool.push(200-len);return 'n'};
@@ -236,10 +237,10 @@ function ceilLayout(L,s){
  const rec=(i,acc)=>{if(i===n){const r=sim(acc),off=acc.slice(1).reduce((t,v,j)=>t+Math.abs(((v-acc[j])%200+200)%200-100),0),sc=r.boards*1000+r.tiny*10+off/100;if(!bst||sc<bst.sc)bst={...r,sc};return}
   opts.forEach(o=>{if(i>0&&((o-acc[i-1])%200+200)%200===0)return;rec(i+1,[...acc,o])})};
  rec(0,[]);return bst}
-function wallLayers(w){const l1=[],l2=[];let x=0;while(w.l-x>125+1e-6){l1.push(125);x+=125}l1.push(w.l-x);
- l2.push(62.5);x=62.5;while(w.l-x>125+1e-6){l2.push(125);x+=125}l2.push(w.l-x);return[l1,l2]}
-function wallBoards(ws){const parts=[];let full=0;ws.forEach(w=>wallLayers(w).flat().forEach(p=>p>=125-1e-6?full++:parts.push(p)));
- parts.sort((a,b)=>b-a);const bins=[];parts.forEach(p=>{const b=bins.find(b=>b+p<=125+1e-6);if(b!==undefined)bins[bins.indexOf(b)]+=p;else bins.push(p)});return full+bins.length}
+function wallLayers(w){const l1=[],l2=[];let x=0;while(w.l-x>BW+1e-6){l1.push(BW);x+=BW}l1.push(w.l-x);
+ l2.push(BW/2);x=BW/2;while(w.l-x>BW+1e-6){l2.push(BW);x+=BW}l2.push(w.l-x);return[l1,l2]}
+function wallBoards(ws){const parts=[];let full=0;ws.forEach(w=>wallLayers(w).flat().forEach(p=>p>=BW-1e-6?full++:parts.push(p)));
+ parts.sort((a,b)=>b-a);const bins=[];parts.forEach(p=>{const b=bins.find(b=>b+p<=BW+1e-6);if(b!==undefined)bins[bins.indexOf(b)]+=p;else bins.push(p)});return full+bins.length}
 function svgCeil(L,s,lay){const VW=680,k=(VW-60)/L,H=s*k,ox=46,oy=30;let y=oy,o='';
  lay.rows.forEach(row=>{let x=ox;const h=row.w*k;row.pcs.forEach(p=>{const w=p.len*k,cls=p.src==='n'?'pn':p.src==='z'?'pz':'ps';
    o+=`<rect class="${cls} pc" x="${x}" y="${y}" width="${w}" height="${h}"/>`;if(w>30&&h>16)o+=`<text class="pt" x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle">${cm(p.len)}</text>`;x+=w});
@@ -247,8 +248,8 @@ function svgCeil(L,s,lay){const VW=680,k=(VW-60)/L,H=s*k,ox=46,oy=30;let y=oy,o=
  let cds='';for(let c=50;c<L-1;c+=50)cds+=`<line class="cdl" x1="${ox+c*k}" y1="${oy-6}" x2="${ox+c*k}" y2="${oy+H+6}"/>`;
  return `<svg viewBox="0 0 ${VW} ${H+oy+16}" role="img" aria-label="Plán kladenia stropu"><text class="dt" x="${ox+L*k/2}" y="16" text-anchor="middle">${cm(L)} cm</text>${o}${cds}</svg>`}
 function svgWall(w,layer,idx){const VW=680,k=(VW-60)/w.l,H=w.z*k*.5,ox=46,oy=26;let x=ox,o='';
- layer.forEach(p=>{const ww=p*k,cls=p>=125-1e-6?'pn':'ps';o+=`<rect class="${cls} pc" x="${x}" y="${oy}" width="${ww}" height="${H}"/>`;if(ww>28)o+=`<text class="pt" x="${x+ww/2}" y="${oy+H/2+5}" text-anchor="middle">${cm(p)}</text>`;x+=ww});
- let cw='';for(let c=0;c<=w.l+1e-6;c+=62.5)cw+=`<line class="cdl" x1="${ox+c*k}" y1="${oy-5}" x2="${ox+c*k}" y2="${oy+H+5}"/>`;
+ layer.forEach(p=>{const ww=p*k,cls=p>=BW-1e-6?'pn':'ps';o+=`<rect class="${cls} pc" x="${x}" y="${oy}" width="${ww}" height="${H}"/>`;if(ww>28)o+=`<text class="pt" x="${x+ww/2}" y="${oy+H/2+5}" text-anchor="middle">${cm(p)}</text>`;x+=ww});
+ let cw='';for(let c=0;c<=w.l+1e-6;c+=BW/2)cw+=`<line class="cdl" x1="${ox+c*k}" y1="${oy-5}" x2="${ox+c*k}" y2="${oy+H+5}"/>`;
  return `<svg viewBox="0 0 ${VW} ${H+oy+12}" role="img" aria-label="Plán kladenia ${idx}. vrstvy"><text class="dt" x="${ox}" y="16">${idx}. vrstva${idx===2?' – posunutá o pol dosky':''}</text><text class="dt" x="${ox-6}" y="${oy+H/2+4}" text-anchor="end">${w.z}</text>${o}${cw}</svg>`}
 function matList(id){const {r,d}=calc(new Set([id]));
  const rows=ITEMS.filter(([k,c])=>r[k]&&c!=='Dosky').map(([k,,l,u])=>`<div class="row"><span>${l}</span><b>${r[k].toLocaleString('sk-SK')} ${u}</b></div>`).join('');
@@ -257,9 +258,9 @@ function matList(id){const {r,d}=calc(new Set([id]));
 function renderLay(r){const rs=R.filter(x=>sel.has(x.id)),ws=W.filter(x=>sel.has(x.id));let tot={rb:0,hydro:0};
  const cards=rs.map(x=>{const c=room(x),lay=ceilLayout(c.L,c.s),nb=lay.boards+(x.extra||0);tot[x.t]+=nb;
   return `<div class="card box"><h3>${x.n} <span>· ${nb} ${x.t==='hydro'?'zelených':'bežných'} dosiek${x.extra?' (vrátane výklenku)':''}</span></h3>${svgCeil(c.L,c.s,lay)}
-  <ol class="cut">${lay.rows.map(row=>`<li>Rad ${cm(row.w)} cm${row.w<120?' (pás)':''}: ${row.pcs.map(p=>cm(p.len)).join(' · ')}</li>`).join('')}</ol>${x.extra?'<p class="t" style="margin-top:6px">+1 doska na výklenok podľa poznámky zo zamerania</p>':''}${matList(x.id)}</div>`}).join('');
+  <ol class="cut">${lay.rows.map(row=>`<li>Rad ${cm(row.w)} cm${row.w<BW-5?' (pás)':''}: ${row.pcs.map(p=>cm(p.len)).join(' · ')}</li>`).join('')}</ol>${x.extra?'<p class="t" style="margin-top:6px">+1 doska na výklenok podľa poznámky zo zamerania</p>':''}${matList(x.id)}</div>`}).join('');
  const wcards=ws.map(w=>{const [a,b]=wallLayers(w);return `<div class="card box"><h3>${w.n} <span>· ${w.sub}</span></h3>${svgWall(w,a,1)}${svgWall(w,b,2)}
-  <ul class="cut"><li>1. vrstva: ${a.map(cm).join(' · ')}</li><li>2. vrstva: ${b.map(cm).join(' · ')}</li></ul><p class="t" style="margin-top:6px">Dosky na výšku 250 cm, každý spoj na CW profile. Spoje 2. vrstvy sú od spojov 1. vrstvy posunuté o 62,5 cm.</p>${matList(w.id)}</div>`}).join('');
+  <ul class="cut"><li>1. vrstva: ${a.map(cm).join(' · ')}</li><li>2. vrstva: ${b.map(cm).join(' · ')}</li></ul><p class="t" style="margin-top:6px">Dosky na výšku 250 cm, každý spoj na CW profile. Spoje 2. vrstvy sú od spojov 1. vrstvy posunuté o ${cm(BW/2)} cm.</p>${matList(w.id)}</div>`}).join('');
  const wb=ws.length?wallBoards(ws):0;
  const bits=[];if(tot.rb)bits.push(`bežné ${tot.rb} (v nákupe ${r.rb||0})`);if(tot.hydro)bits.push(`zelené ${tot.hydro} (v nákupe ${r.hydro||0})`);if(wb)bits.push(`Diamant ${wb} + 1 rezerva (v nákupe ${r.dia||0})`);
  document.getElementById('laysum').textContent=bits.length?'Podľa plánov kladenia: '+bits.join(' · '):'Vyber miestnosť alebo stenu.';
@@ -278,7 +279,7 @@ function render(){chips();plan();const {r,d,ceilA,wallA}=calc();
  document.getElementById('cards').innerHTML=R.filter(x=>sel.has(x.id)).map(x=>{const c=room(x);return `<div class="card box"><h3>${x.n}</h3><p class="t">Strop · ${x.t==='hydro'?'zelený impregnovaný':'bežný'} SDK${x.extra?' · výklenok +1 doska':''}</p>
   ${[['Rozmery',`${fm(c.A,0)} × ${fm(c.B,0)} cm`],['Výška',x.z+' cm'],['Plocha stropu',fm(c.area)+' m²'],['Obvod (UD)',fm(c.per,2)+' m'],['CD profily',`${c.ncd}× ${fl(c.s/100)} m`],['Závesy',c.hg+' ks'],['Dosky',c.boards+' ks']].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`}).join('')+
   W.filter(x=>sel.has(x.id)).map(x=>{const c=wall(x);return `<div class="card box"><h3>${x.n}</h3><p class="t">${x.sub} · predstena, 2 vrstvy Diamant</p>
-  ${[['Rozmery',`${x.l} × ${x.z} cm`],['Plocha',fm(c.area)+' m²'],['CW profily',c.cw+' ks (s rezervou)'],['UW',`2× ${fl(x.l/100)} m`],['Dosky na vrstvu',`${c.full} celé + pásik ${x.l-c.full*125} cm`]].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`}).join('');
+  ${[['Rozmery',`${x.l} × ${x.z} cm`],['Plocha',fm(c.area)+' m²'],['CW profily',c.cw+' ks (s rezervou)'],['UW',`2× ${fl(x.l/100)} m`],['Dosky na vrstvu',`${c.full} celé + pásik ${x.l-c.full*BW} cm`]].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`}).join('');
  renderLay(r);save();return r}
 
 function pick(id){if(same(ALL))sel=new Set([id]);else{sel.has(id)?sel.delete(id):sel.add(id);if(!sel.size)sel=new Set(ALL)}render()}
