@@ -16,3 +16,7 @@ An 8-bit style progress page for our flat renovation: percent done, last job, up
   ```
 
 On GitHub Pages the page is read-only; editing and photo upload work only in the Claude artifact.
+
+## Zameranie a nákup
+
+`nakup/index.html` – pôdorys bytu so zameraním a nákupným zoznamom sadrokartónu (stropy, predsteny S1/S2), filtrovateľný podľa izby a steny. Na GitHub Pages: https://jakkaru1.github.io/RennovationQuest/nakup/
