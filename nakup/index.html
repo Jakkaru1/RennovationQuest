@@ -106,7 +106,7 @@ tr.cat td{font:700 22px Kalam,cursive;border-bottom:0;padding-top:18px;color:var
       <span><i class="sw" style="background:var(--room)"></i>nová doska</span>
       <span><i class="sw" style="background:var(--hi)"></i>zvyšok z predchádzajúceho rezu</span>
       <span><i class="sw" style="background:light-dark(#dff3ee,#1d3b44)"></i>pás pozdĺžne narezaný z dosky</span>
-      <span><svg width="26" height="14" style="display:inline;vertical-align:-2px;margin-right:6px"><line x1="13" y1="0" x2="13" y2="14" class="cdl"/></svg>CD / CW profil</span>
+      <span><svg width="26" height="14" style="display:inline;vertical-align:-2px;margin-right:6px"><line x1="13" y1="0" x2="13" y2="14" class="cdl"/></svg>CD profil</span>
     </div>
     <div id="laysum" class="sel" style="margin-top:12px"></div>
     <div class="lgrid" id="lgrid"></div>
@@ -116,7 +116,7 @@ tr.cat td{font:700 22px Kalam,cursive;border-bottom:0;padding-top:18px;color:var
   <ul>
     <li>Stropy: priamo montovaný podhľad Rigips, CD 60/27 každých 50 cm (krajný do ~10 cm od steny), CD idú cez kratší rozmer miestnosti, priame závesy max. 1 m od seba, 1 oceľový klinec DN6 a 2 skrutky LB na záves.</li>
     <li>Dosky 1200 mm široké. Počet dosiek na strop je podľa plánov kladenia nižšie (presne, so striedaním spojov). Kúpeľňa: zelený impregnovaný sadrokartón, +1 doska na výklenok.</li>
-    <li>Predsteny S1/S2: voľne stojace, CW 50 každých 60 cm (polovica šírky dosky) (+1 rezerva na stenu), UW hore a dole, 2 vrstvy Rigips Diamant 1200 × 2000 – doska je kratšia ako výška steny (250 cm), takže každý stĺpec je 200 + 50 cm a vodorovné spoje sú vystriedané (+1 rezerva), sklená vata 50 mm. Diamant je tvrdý – v predajni sa opýtaj na odporúčané skrutky.</li>
+    <li>Predsteny S1/S2: kotvené na starú stenu – UD 28/27 po obvode (podlaha, strop, boky), zvislé CD 60/27 každých 60 cm (polovica šírky dosky), každý CD na 2 priamych závesoch do steny (každý záves 2 hmoždinky, do steny môžu byť plastové), 50 mm sklená vata medzi stenou a CD – ramená závesov sa prepichnú cez vatu a ohnú, takže CD sú asi 5 cm od steny. Celková hrúbka predsteny asi 10 cm. 2 vrstvy Rigips Diamant 1200 × 2000 – doska je kratšia ako výška steny (250 cm), takže každý stĺpec je 200 + 50 cm a vodorovné spoje sú vystriedané (+1 rezerva). Diamant je tvrdý – v predajni sa opýtaj na odporúčané skrutky.</li>
     <li>Profily sú narezané na tyče: CD 3 m / 4 m, UD a UW 3 m, + ~7 % rezerva. Obývačka má 408 cm, preto CD nadstavujeme spojkou (spoje striedať aspoň o 1,2 m).</li>
     <li>Hmoždinky do UD/UW max. 80 cm od seba, prvá do 20 cm od rohu, +10 %. Na závesy nikdy plastové hmoždinky.</li>
     <li>Tmel: Knauf Fill & Finish Light na spoje aj finál – spotreba podľa Knaufu asi 0,2 kg/m² na vyplnenie spojov + 0,1 kg/m² na finál; na predstenách sa tmelia spoje oboch vrstiev. Predáva sa po 20 kg a 4 kg. Páska papierová (napr. Knauf Kurt). Skrutky podľa orientačných spotrieb Rigips.</li>
@@ -144,12 +144,12 @@ const ITEMS=[
  ['dia','Dosky','Rigips Diamant 12,5 mm, 1200 × 2000','ks'],
  ['vata','Izolácia','Sklená minerálna vata 50 mm (napr. Isover Akuplat)','m²'],
  ['cd3','Profily','CD 60/27 – tyč 3 m','ks'],['cd4','Profily','CD 60/27 – tyč 4 m','ks'],
- ['ud','Profily','UD 28/27 – tyč 3 m','ks'],['cw','Profily','CW 50 – tyč 2,6 m','ks'],['uw','Profily','UW 50 – tyč 3 m','ks'],
+ ['ud','Profily','UD 28/27 – tyč 3 m','ks'],
  ['spoj','Profily','Spojka CD','ks'],
- ['zaves','Závesy a kotvy','Priamy záves CD (nosnosť min. 120 kg)','ks'],['dn6','Závesy a kotvy','Oceľový stropný klinec DN6','ks'],
+ ['zaves','Závesy a kotvy','Priamy záves CD (nosnosť min. 120 kg)','ks'],['dn6','Závesy a kotvy','Oceľový stropný klinec DN6 (len strop)','ks'],
  ['hmo','Závesy a kotvy','Natĺkacia hmoždinka 6 × 40','ks'],
  ['lb','Skrutky','Samorezná skrutka LB 3,5 × 9,5','ks'],['tn25','Skrutky','Skrutka TN 3,5 × 25','ks'],['tn35','Skrutky','Skrutka TN 3,5 × 35','ks'],
- ['t30','Tesnenie','Pripojovacie tesnenie 30 mm (pod UD)','m'],['t50','Tesnenie','Pripojovacie tesnenie 50 mm (pod UW, CW)','m'],
+ ['t30','Tesnenie','Pripojovacie tesnenie 30 mm (pod UD)','m'],
  ['ff','Tmel a páska','Knauf Fill & Finish Light – tmel na spoje aj finál','kg'],['paska','Tmel a páska','Výstužná páska papierová (napr. Knauf Kurt)','m']];
 const KEY='byt-nakup-v1';
 const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
@@ -160,7 +160,7 @@ const fl=v=>fm(v,2).replace(/0$/,'');
 
 function room(r){const A=avg(r.A),B=avg(r.B),s=Math.min(A,B),L=Math.max(A,B),area=A*B/1e4,ncd=Math.ceil((L-20)/50)+1,hg=ncd*Math.ceil(s/100);
  return{A,B,s,L,area,per:2*(A+B)/100,ncd,hg,anc:[A,A,B,B].reduce((t,x)=>t+anc(x),0),boards:ceilLayout(L,s).boards+(r.extra||0)}}
-function wall(w){const area=w.l*w.z/1e4,full=Math.floor(w.l/BW);return{area,cw:Math.ceil(w.l/(BW/2))+2,anc:2*anc(w.l)+2*anc(w.z),full,rest:w.l-full*BW}}
+function wall(w){const area=w.l*w.z/1e4,full=Math.floor(w.l/BW),ncd=Math.ceil(w.l/(BW/2)-1e-9)+1,hg=ncd*2;return{area,ncd,hg,cdl:(w.z-1)/100,per:2*(w.l+w.z)/100,anc:2*anc(w.l)+2*anc(w.z),full,rest:w.l-full*BW}}
 
 function pack(pieces,stock){ // pieces [{len,from}] in m; returns counts per stock length + splits
  const bars=[],out={},ext=[];let spoj=0;
@@ -168,7 +168,7 @@ function pack(pieces,stock){ // pieces [{len,from}] in m; returns counts per sto
  const list=ext.sort((a,b)=>b-a);
  list.forEach(l=>{const b=bars.find(b=>b.left>=l-1e-9);if(b){b.left-=l;return}const cap=stock.pick(l);bars.push({cap,left:cap-l});out[cap]=(out[cap]||0)+1});
  return{out,spoj}}
-const CD={max:4,pick:l=>l>2.6&&l<=3?3:4},R3={max:3,pick:()=>3};
+const CD={max:4,pick:l=>l>2.3&&l<=3?3:4},R3={max:3,pick:()=>3};
 
 let sel=new Set(ALL);
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length&&s.every(x=>ALL.includes(x)))sel=new Set(s)}catch(e){}
@@ -187,16 +187,17 @@ function calc(S=sel){
   add('tn25',c.area*17,`${r.n} strop`);add('ff',c.area*.3);add('paska',c.area*1.1)});
  W.filter(w=>S.has(w.id)).forEach(w=>{const c=wall(w);wallA+=c.area;wf+=c.full;wr+=c.rest;
   (d.dia=d.dia||[]).push(`${w.n}: ${c.full} stĺpce + pás ${cm(w.l-c.full*BW)} cm na vrstvu, každý stĺpec 200 + 50 cm`);
-  add('vata',c.area*1.05,`${w.n} ${fm(c.area)} m²`);add('cw',c.cw,`${w.n} ${c.cw}`);
-  uwP.push({len:w.l/100},{len:w.l/100});(d.uw=d.uw||[]).push(`${w.n} 2× ${fl(w.l/100)} m`);
-  add('hmo',c.anc,`${w.n} ${c.anc}`);add('t50',2*(w.l+w.z)/100,`${w.n} ${fm(2*(w.l+w.z)/100)} m`);
+  add('vata',c.area*1.05,`${w.n} ${fm(c.area)} m²`);
+  for(let i=0;i<c.ncd;i++)cdP.push({len:c.cdl});(d.cd=d.cd||[]).push(`${w.n} ${c.ncd}× ${fl(c.cdl)} m (zvisle)`);
+  [w.l,w.l,w.z,w.z].forEach(x=>udP.push({len:x/100}));(d.ud=d.ud||[]).push(`${w.n} ${fm(c.per,2)} m`);
+  add('zaves',c.hg,`${w.n} ${c.hg} (2 na CD)`);add('dn6',0);add('lb',2*c.hg);
+  add('hmo',c.anc+2*c.hg,`${w.n} ${c.anc} do UD + ${2*c.hg} do závesov`);add('t30',c.per,`${w.n} ${fm(c.per)} m`);
   add('tn25',c.area*4,`${w.n} 1. vrstva`);add('tn35',c.area*12,`${w.n} 2. vrstva`);add('ff',c.area*.5);add('paska',c.area*.8)});
  if(wf||wr){const n=wallBoards(W.filter(w=>S.has(w.id)))+1;add('dia',n);d.dia.push('2 vrstvy, vodorovné spoje vystriedané, +1 rezerva')}
  const res=n=>n+up(n*.07);
  if(cdP.length){const p=pack(cdP,CD);if(p.out[3])add('cd3',res(p.out[3]));if(p.out[4])add('cd4',res(p.out[4]));if(p.spoj)add('spoj',p.spoj+1,`nadstavenie CD (${p.spoj}) + 1 rezerva`);
-  d.cd3=d.cd4=d.cd;d.cd3=d.cd.filter(x=>/Kuchyňa/.test(x));d.cd4=d.cd.filter(x=>!/Kuchyňa/.test(x))}
+  d.cd3=d.cd4=d.cd;d.cd3=d.cd.filter(x=>/Kuchyňa|Stena/.test(x));d.cd4=d.cd.filter(x=>!/Kuchyňa|Stena/.test(x))}
  if(udP.length){const p=pack(udP,R3);add('ud',res(p.out[3]||0))}
- if(uwP.length){const p=pack(uwP,R3);add('uw',res(p.out[3]||0))}
  // rezervy a zaokrúhlenie
  const r={};ITEMS.forEach(([k,,,u])=>{let v=q[k]||0;if(!v)return;
   if(k==='zaves'||k==='dn6')v=up(v*1.05);else if(k==='lb')v=up(v*1.05,10);else if(k==='hmo')v=up(v*1.1,5);
@@ -263,14 +264,14 @@ function svgWall(w,cols,idx){const VW=680,k=(VW-60)/w.l,H=w.z*k,ox=46,oy=26;let 
  return `<svg viewBox="0 0 ${VW} ${H+oy+12}" role="img" aria-label="Plán kladenia ${idx}. vrstvy"><text class="dt" x="${ox}" y="16">${idx}. vrstva${idx===2?' – posunutá o pol dosky':''}</text><text class="dt" x="${ox-6}" y="${oy+H/2+4}" text-anchor="end">${w.z}</text>${o}${cw}</svg>`}
 function matList(id){const {r,d}=calc(new Set([id]));
  const rows=ITEMS.filter(([k,c])=>r[k]&&c!=='Dosky').map(([k,,l,u])=>`<div class="row"><span>${l}</span><b>${r[k].toLocaleString('sk-SK')} ${u}</b></div>`).join('');
- const cuts=[];if(d.cd)cuts.push('CD: '+d.cd.map(x=>x.replace(/^\S+ /,'')).join(', '));if(d.ud)cuts.push('UD po obvode: '+d.ud.map(x=>x.replace(/^\S+ /,'')).join(', '));if(d.uw)cuts.push('UW: '+d.uw.map(x=>x.replace(/^Stena \S+ /,'')).join(', '));if(d.cw)cuts.push('CW 50: '+d.cw.map(x=>x.replace(/^Stena \S+ /,'')+' ks (vrátane rezervy) – dĺžka '+cm(250-1.5)+' cm').join(', '));
+ const cuts=[];const st=x=>x.replace(/^(Stena \S+|\S+) /,'');if(d.cd)cuts.push('CD: '+d.cd.map(st).join(', '));if(d.ud)cuts.push('UD po obvode: '+d.ud.map(st).join(', '));if(d.uw)cuts.push('UW: '+d.uw.map(x=>x.replace(/^Stena \S+ /,'')).join(', '));if(d.cw)cuts.push('CW 50: '+d.cw.map(x=>x.replace(/^Stena \S+ /,'')+' ks (vrátane rezervy) – dĺžka '+cm(250-1.5)+' cm').join(', '));
  return `<details class="mat2"><summary>Ostatný materiál pre túto ${id[0]==='s'?'stenu':'miestnosť'}</summary>${rows}${cuts.length?`<p class="t" style="margin-top:8px"><b>Rezy profilov:</b> ${cuts.join(' · ')}</p>`:''}</details>`}
 function renderLay(r){const rs=R.filter(x=>sel.has(x.id)),ws=W.filter(x=>sel.has(x.id));let tot={rb:0,hydro:0};
  const cards=rs.map(x=>{const c=room(x),lay=ceilLayout(c.L,c.s),nb=lay.boards+(x.extra||0);tot[x.t]+=nb;
   return `<div class="card box"><h3>${x.n} <span>· ${nb} ${x.t==='hydro'?'zelených':'bežných'} dosiek${x.extra?' (vrátane výklenku)':''}</span></h3>${svgCeil(c.L,c.s,lay)}
   <ol class="cut">${lay.rows.map(row=>`<li>Rad ${cm(row.w)} cm${row.w<BW-5?' (pás)':''}: ${row.pcs.map(p=>cm(p.len)).join(' · ')}</li>`).join('')}</ol>${x.extra?'<p class="t" style="margin-top:6px">+1 doska na výklenok podľa poznámky zo zamerania</p>':''}${matList(x.id)}</div>`}).join('');
  const wcards=ws.map(w=>{const [a,b]=wallCols(w),li=l=>l.map(c=>`${cm(c.w)} (${c.h.map(cm).join(' + ')})`).join(' · ');return `<div class="card box"><h3>${w.n} <span>· ${w.sub}</span></h3>${svgWall(w,a,1)}${svgWall(w,b,2)}
-  <ul class="cut"><li>1. vrstva – stĺpce, výšky zdola: ${li(a)}</li><li>2. vrstva: ${li(b)}</li></ul><p class="t" style="margin-top:6px">Diamant má 200 cm, stena 250 cm, takže každý stĺpec je z dvoch kusov. Zvislé spoje sú na CW profiloch a v 2. vrstve posunuté o ${cm(BW/2)} cm. Vodorovné spoje sú v susedných stĺpcoch vystriedané (1. vrstva vo výške 200/50 cm, 2. vrstva 150/100 cm), takže nikde nie sú na sebe ani pri sebe.</p>${matList(w.id)}</div>`}).join('');
+  <ul class="cut"><li>1. vrstva – stĺpce, výšky zdola: ${li(a)}</li><li>2. vrstva: ${li(b)}</li></ul><p class="t" style="margin-top:6px">Diamant má 200 cm, stena 250 cm, takže každý stĺpec je z dvoch kusov. Zvislé spoje sú na CD profiloch a v 2. vrstve posunuté o ${cm(BW/2)} cm. Vodorovné spoje sú v susedných stĺpcoch vystriedané (1. vrstva vo výške 200/50 cm, 2. vrstva 150/100 cm), takže nikde nie sú na sebe ani pri sebe.</p>${matList(w.id)}</div>`}).join('');
  const wb=ws.length?wallBoards(ws):0;
  const bits=[];if(tot.rb)bits.push(`bežné ${tot.rb} (v nákupe ${r.rb||0})`);if(tot.hydro)bits.push(`zelené ${tot.hydro} (v nákupe ${r.hydro||0})`);if(wb)bits.push(`Diamant ${wb} + 1 rezerva (v nákupe ${r.dia||0})`);
  document.getElementById('laysum').textContent=bits.length?'Podľa plánov kladenia: '+bits.join(' · '):'Vyber miestnosť alebo stenu.';
@@ -281,15 +282,15 @@ function render(){chips();plan();const {r,d,ceilA,wallA}=calc();
  document.getElementById('selnames').textContent=names;
  document.getElementById('bigboards').textContent=((r.hydro||0)+(r.rb||0)+(r.dia||0))+' ks';
  document.getElementById('sum').innerHTML=[['Plocha stropov',ceilA?fm(ceilA)+' m²':'–'],['Plocha predstien',wallA?fm(wallA)+' m²':'–'],
-  ['Zelené / bežné / Diamant',`${r.hydro||0} / ${r.rb||0} / ${r.dia||0} ks`],['Profily spolu (tyče)',`${(r.cd3||0)+(r.cd4||0)+(r.ud||0)+(r.cw||0)+(r.uw||0)} ks`]]
+  ['Zelené / bežné / Diamant',`${r.hydro||0} / ${r.rb||0} / ${r.dia||0} ks`],['Profily spolu (tyče)',`${(r.cd3||0)+(r.cd4||0)+(r.ud||0)} ks`]]
   .map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('');
  let cat='';document.getElementById('tb').innerHTML=ITEMS.filter(([k])=>r[k]).map(([k,c,l,u])=>{const h=c!==cat?`<tr class="cat"><td colspan="3">${c}</td></tr>`:'';cat=c;
-  const ds=k==='cd3'?d.cd3:k==='cd4'?d.cd4:k==='ud'?d.ud:k==='dn6'?['1 na záves']:k==='lb'?['2 na záves']:k==='ff'?['~0,3 kg/m² strop, ~0,5 kg/m² predstena (2 vrstvy) · balenie 20 kg / 4 kg']:k==='paska'?['podľa m² stropov a stien']:d[k];
+  const ds=k==='cd3'?d.cd3:k==='cd4'?d.cd4:k==='ud'?d.ud:k==='dn6'?['1 na záves na strope']:k==='lb'?['2 na záves']:k==='ff'?['~0,3 kg/m² strop, ~0,5 kg/m² predstena (2 vrstvy) · balenie 20 kg / 4 kg']:k==='paska'?['podľa m² stropov a stien']:d[k];
   return h+`<tr><td data-l="Položka">${l}</td><td class="q" data-l="Množstvo">${r[k].toLocaleString('sk-SK')} ${u}</td><td class="d" data-l="Rozpis">${(ds||[]).join(' · ')}</td></tr>`}).join('')||'<tr><td colspan="3">Nič nie je vybrané.</td></tr>';
  document.getElementById('cards').innerHTML=R.filter(x=>sel.has(x.id)).map(x=>{const c=room(x);return `<div class="card box"><h3>${x.n}</h3><p class="t">Strop · ${x.t==='hydro'?'zelený impregnovaný':'bežný'} SDK${x.extra?' · výklenok +1 doska':''}</p>
   ${[['Rozmery',`${fm(c.A,0)} × ${fm(c.B,0)} cm`],['Výška',x.z+' cm'],['Plocha stropu',fm(c.area)+' m²'],['Obvod (UD)',fm(c.per,2)+' m'],['CD profily',`${c.ncd}× ${fl(c.s/100)} m`],['Závesy',c.hg+' ks'],['Dosky',c.boards+' ks']].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`}).join('')+
-  W.filter(x=>sel.has(x.id)).map(x=>{const c=wall(x);return `<div class="card box"><h3>${x.n}</h3><p class="t">${x.sub} · predstena, 2 vrstvy Diamant</p>
-  ${[['Rozmery',`${x.l} × ${x.z} cm`],['Plocha',fm(c.area)+' m²'],['CW profily',c.cw+' ks (s rezervou)'],['UW',`2× ${fl(x.l/100)} m`],['Stĺpce na vrstvu',`${c.full} × ${BW} + pás ${cm(x.l-c.full*BW)} cm, výška 200 + 50`]].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`}).join('');
+  W.filter(x=>sel.has(x.id)).map(x=>{const c=wall(x);return `<div class="card box"><h3>${x.n}</h3><p class="t">${x.sub} · predstena na CD profiloch s priamymi závesmi, 2 vrstvy Diamant</p>
+  ${[['Rozmery',`${x.l} × ${x.z} cm`],['Plocha',fm(c.area)+' m²'],['CD profily',`${c.ncd}× ${fl(c.cdl)} m, každých ${cm(BW/2)} cm`],['UD po obvode',fm(c.per,2)+' m'],['Priame závesy',c.hg+' ks (2 na CD)'],['Stĺpce na vrstvu',`${c.full} × ${BW} + pás ${cm(x.l-c.full*BW)} cm, výška 200 + 50`]].map(([a,b])=>`<div class="row"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`}).join('');
  renderLay(r);save();return r}
 
 function pick(id){if(same(ALL))sel=new Set([id]);else{sel.has(id)?sel.delete(id):sel.add(id);if(!sel.size)sel=new Set(ALL)}render()}
